@@ -1,0 +1,21 @@
+# Mine opskrifter
+
+En hjemmeside med alle mine opskrifter. Den kører på GitHub Pages, og opskrifterne ligger i `opskrifter.json`.
+
+## Kom i gang
+
+1. **Slå siden til:** Gå til *Settings → Pages*, vælg *Deploy from a branch*, `main` og `/ (root)`, og tryk *Save*. Siden er klar efter et par minutter på `https://<brugernavn>.github.io/<repository>/`.
+2. **Forbind din enhed:** Tryk på *GitHub* øverst på siden, og følg vejledningen til at lave en nøgle. Det er kun nødvendigt for at tilføje og rette, ikke for at læse. Hver enhed skal forbindes én gang.
+
+På telefonen kan du vælge *Føj til hjemmeskærm* og bruge siden som en app.
+
+## Godt at vide
+
+- Et offentligt repository betyder, at alle med linket kan læse opskrifterne. Kun du kan ændre dem.
+- Skriv mængden først på hver ingredienslinje (`250 g mel`, `1½ dl mælk`, `2-3 fed hvidløg`), så kan den ganges op og ned.
+- Alle ændringer gemmes i repositoryets historik, så en slettet opskrift kan hentes frem igen.
+- Nøglen ligger i browseren på enheden. Brug kun en nøgle, der er begrænset til dette repository, og slet den på GitHub, hvis du mister enheden.
+
+## Udvikling
+
+Ingen build. Start en lokal server med `python3 -m http.server`, og kør testene med `npm test`.

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mine opskrifter</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f5f7f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141a16" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/">Mine opskrifter</a>
+  <div class="top-actions">
+    <button class="btn quiet" id="settings" type="button">GitHub</button>
+    <a class="btn primary" href="#/ny">Ny opskrift</a>
+  </div>
+</header>
+<main id="app"><p class="empty">Henter opskrifter …</p></main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="connect" aria-labelledby="connect-title">
+  <form method="dialog" id="connect-form">
+    <h2 id="connect-title">Forbind til GitHub</h2>
+    <p>For at gemme opskrifter skal siden have en nøgle til dit repository. Det gøres én gang på hver enhed.</p>
+    <ol>
+      <li>Åbn <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHubs side til nye nøgler</a>.</li>
+      <li>Vælg <b>Only select repositories</b>, og vælg kun dit opskrift-repository.</li>
+      <li>Under <b>Permissions</b> tilføjer du <b>Contents</b> med <b>Read and write</b>.</li>
+      <li>Opret nøglen, og indsæt den her.</li>
+    </ol>
+    <label>Repository<input name="repo" placeholder="brugernavn/opskrifter" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+    <label>Nøgle<input name="token" type="password" placeholder="github_pat_…" autocomplete="off" required></label>
+    <p class="hint">Nøglen gemmes kun i denne browser og sendes kun til GitHub.</p>
+    <p class="error" id="connect-error" role="alert"></p>
+    <div class="row">
+      <button class="btn primary" id="connect-save" type="submit">Forbind</button>
+      <button class="btn quiet" id="connect-cancel" type="button">Annuller</button>
+      <button class="btn quiet danger" id="connect-forget" type="button">Glem nøglen</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

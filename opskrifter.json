@@ -1,0 +1,47 @@
+[
+  {
+    "id": "pandekager",
+    "titel": "Pandekager",
+    "kategori": "Dessert",
+    "antal": 4,
+    "enhed": "personer",
+    "tid": "40 min",
+    "beskrivelse": "Tynde, klassiske pandekager med citron og sukker eller syltetøj.",
+    "ingredienser": ["250 g hvedemel", "½ tsk salt", "1 spsk sukker", "5 dl mælk", "3 æg", "50 g smør", "Til servering:", "sukker og citron"],
+    "fremgangsmaade": ["Bland mel, salt og sukker i en skål.", "Pisk mælken i lidt ad gangen, så dejen bliver glat, og pisk derefter æggene i.", "Smelt smørret, rør det i dejen, og lad den hvile i 20 minutter.", "Bag pandekagerne tynde på en varm pande, cirka 1 minut på hver side."],
+    "noter": "Eksempelopskrift. Ret den til din egen, eller slet den.",
+    "tags": ["eksempel", "hurtigt"],
+    "kilde": "",
+    "billede": ""
+  },
+  {
+    "id": "kartoffel-porresuppe",
+    "titel": "Kartoffel-porresuppe",
+    "kategori": "Aftensmad",
+    "antal": 4,
+    "enhed": "personer",
+    "tid": "45 min",
+    "beskrivelse": "Cremet suppe med sprødt bacon på toppen.",
+    "ingredienser": ["800 g kartofler", "3 porrer", "1 løg", "2 spsk smør", "1 l grøntsagsbouillon", "1½ dl piskefløde", "salt og peber", "Topping:", "150 g bacon", "1 håndfuld purløg"],
+    "fremgangsmaade": ["Skræl kartoflerne, og skær dem i tern. Rens porrerne, og hak løget.", "Svits løg og porrer i smør i en stor gryde, uden at de tager farve.", "Tilsæt kartofler og bouillon, og kog suppen i 20 minutter, til kartoflerne er møre.", "Steg imens bacon sprødt på en pande.", "Blend suppen, tilsæt fløde, og smag til med salt og peber. Server med bacon og purløg."],
+    "noter": "Eksempelopskrift. Ret den til din egen, eller slet den.",
+    "tags": ["eksempel", "suppe"],
+    "kilde": "",
+    "billede": ""
+  },
+  {
+    "id": "grove-boller",
+    "titel": "Grove boller",
+    "kategori": "Bagværk",
+    "antal": 12,
+    "enhed": "stk.",
+    "tid": "1 time 45 min",
+    "beskrivelse": "Bløde boller med havregryn, gode til fryseren.",
+    "ingredienser": ["25 g gær", "4 dl lunkent vand", "2 spsk olie", "1 spsk honning", "2 tsk salt", "100 g havregryn", "150 g fuldkornshvedemel", "400 g hvedemel", "Pensling:", "1 æg"],
+    "fremgangsmaade": ["Opløs gæren i vandet, og tilsæt olie, honning, salt og havregryn.", "Tilsæt melet lidt ad gangen, og ælt dejen godt igennem.", "Lad dejen hæve tildækket i 45 minutter.", "Form bollerne, læg dem på en bageplade, og lad dem efterhæve i 20 minutter.", "Pensl med pisket æg, og bag dem ved 200 grader varmluft i cirka 15 minutter."],
+    "noter": "Eksempelopskrift. Ret den til din egen, eller slet den.",
+    "tags": ["eksempel", "morgenmad"],
+    "kilde": "",
+    "billede": ""
+  }
+]
