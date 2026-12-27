@@ -240,5 +240,50 @@
     ],
     "kilde": "Louises Madblog",
     "billede": ""
+  },
+  {
+    "id": "koettbullar",
+    "titel": "Mormors köttbullar",
+    "kategori": "Aftensmad",
+    "antal": 4,
+    "enhed": "personer",
+    "tid": "",
+    "beskrivelse": "Min mormors svenske kødboller med kogte kartofler i farsen.",
+    "ingredienser": [
+      "500 g hakket oksekød",
+      "1 dessertske salt",
+      "1 løg, finthakket",
+      "1 æg",
+      "en hel del kogte kartofler",
+      "lidt fløde eller vand, hvis farsen bliver for tyk",
+      "smør til stegning"
+    ],
+    "fremgangsmaade": [
+      "Gør klar:",
+      "Tag kødet ud af køleskabet, og lad det ligge et stykke tid.",
+      "Kog kartoflerne, lad dem køle af, og mos dem.",
+      "Lad det finthakkede løg smelte ned på panden i lidt smør ved lav varme.",
+      "Færdig når løget er blødt og blankt uden at være brunet. Lad det køle lidt, før det kommer i farsen.",
+      "Rør farsen:",
+      "Rør kødet med saltet, og lad det stå lidt.",
+      "Rør løg, kartofler og æg i.",
+      "Er farsen for tyk, så rør lidt fløde eller vand i, lidt ad gangen.",
+      "Færdig når farsen hænger sammen og er nem at forme.",
+      "Tip: Steg en enkelt lille kødbolle først, og smag på den. Så kan du nå at rette farsen til.",
+      "Form og steg:",
+      "Form små runde kødboller med våde hænder.",
+      "Steg dem i smør ved middel varme, og ryst panden jævnligt, så de bliver brune hele vejen rundt.",
+      "Færdig når de er brune og gennemstegte, 75 grader i midten."
+    ],
+    "noter": "Mormors opskrift lød på 500 g kød og en dessertske salt.\n\nPakkerne med hakket oksekød er nu om dage kun på 300 g. Bruger du to pakker, så vælg 5 personer, så passer resten næsten.",
+    "tags": [
+      "svensk",
+      "kottbullar",
+      "mormor",
+      "kødboller",
+      "frikadeller"
+    ],
+    "kilde": "Mormor",
+    "billede": ""
   }
 ]
