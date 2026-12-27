@@ -119,6 +119,14 @@ export function scaleLine(line, factor = 1) {
   return { amount: ca + f(a) + (b ? dash + f(b) : ''), rest: tail.trimStart() };
 }
 
+/** Indkøbsliste som ren tekst: titel først og så én vare pr. linje, så Noter kan lave den til en tjekliste. */
+export function shoppingList(r, count, factor, lines) {
+  return [`${r.titel} (${dec(count, 1)} ${r.enhed})`, ...lines.map((l) => {
+    const { amount, rest } = scaleLine(l, factor);
+    return `${amount} ${rest}`.trim();
+  })].join('\n');
+}
+
 /* ---------- Formular ---------- */
 
 export const splitLines = (text, strip) =>

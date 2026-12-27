@@ -9,6 +9,10 @@ En hjemmeside med alle mine opskrifter. Den kører på GitHub Pages, og opskrift
 
 På telefonen kan du vælge *Føj til hjemmeskærm* og bruge siden som en app.
 
+## Indkøbsliste i Noter
+
+Åbn en opskrift, vælg antal, og sæt kryds ved det, du har i forvejen. Tryk *Kopiér indkøbsliste*, og sæt ind i Noter, eller tryk *Del* og vælg Noter. I Noter kan du markere linjerne og trykke på tjekliste-knappen.
+
 ## Godt at vide
 
 - Et offentligt repository betyder, at alle med linket kan læse opskrifterne. Kun du kan ændre dem.

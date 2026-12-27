@@ -77,6 +77,9 @@ main { padding-bottom: 80px; }
 .stepper input { width: 58px; border: 0; background: transparent; text-align: center; font: 700 1.35rem var(--display); appearance: textfield; -moz-appearance: textfield; }
 .stepper input::-webkit-inner-spin-button { display: none; }
 .stepper :focus-visible { outline-offset: -3px; }
+.shop { margin: 16px 0 10px; }
+.shop .primary { flex: 1; }
+.shop + .hint { margin: 0 0 8px; }
 .ings { list-style: none; margin: 0; padding: 0; }
 .ings label { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; padding: 9px 0; font-weight: 400; cursor: pointer; }
 .ings input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--accent); }
@@ -118,4 +121,4 @@ dialog li { margin-bottom: 6px; }
 #toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); max-width: calc(100vw - 32px); width: max-content; padding: 14px 20px; border-radius: 14px; background: var(--ink); color: var(--bg); opacity: 0; pointer-events: none; transition: .2s; z-index: 5; }
 #toast.on { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
-@media print { .top, .back, .actions, .stepper button, .ings input { display: none; } body { background: #fff; color: #000; } .panel { position: static; max-height: none; padding: 0; } }
+@media print { .top, .back, .actions, .shop, .shop + .hint, .stepper button, .ings input { display: none; } body { background: #fff; color: #000; } .panel { position: static; max-height: none; padding: 0; } }

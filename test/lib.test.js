@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { search, scaleLine, parseNum, slug, splitLines, NUMBERING } from '../lib.js';
+import { search, scaleLine, parseNum, shoppingList, slug, splitLines, NUMBERING } from '../lib.js';
 
 const s = (line, f) => { const { amount, rest } = scaleLine(line, f); return `${amount} ${rest}`.trim(); };
 const R = (titel, ingredienser, fremgangsmaade = [], x = {}) => ({ titel, ingredienser, fremgangsmaade, ...x });
@@ -46,4 +46,7 @@ test('alle felter søges', () => {
 test('slug og linjer', () => {
   assert.equal(slug('Rødgrød på Æble!'), 'roedgroed-paa-aeble');
   assert.deepEqual(splitLines('1. Pisk\n\n2) Bag\n', NUMBERING), ['Pisk', 'Bag']);
+});
+test('indkøbsliste', () => {
+  assert.equal(shoppingList({ titel: 'Pandekager', enhed: 'personer' }, 6, 1.5, ['250 g mel', '3 æg', 'citron']), 'Pandekager (6 personer)\n375 g mel\n4½ æg\ncitron');
 });

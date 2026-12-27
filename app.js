@@ -1,4 +1,4 @@
-import { search, tokenize, hits, scaleLine, isHeading, splitLines, BULLET, NUMBERING, slug } from './lib.js';
+import { search, tokenize, hits, scaleLine, shoppingList, isHeading, splitLines, BULLET, NUMBERING, slug } from './lib.js';
 import * as gh from './github.js';
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -134,6 +134,11 @@ function showRecipe(r) {
             <div class="stepper"><button type="button" data-d="-1" aria-label="Færre">−</button><input type="number" min="1" max="999" inputmode="numeric" aria-label="Antal ${esc(r.enhed)}"><button type="button" data-d="1" aria-label="Flere">+</button></div>
             <span>${esc(r.enhed)}</span>
           </div>
+          <div class="row shop">
+            <button class="btn primary" id="copy" type="button">Kopiér indkøbsliste</button>
+            ${navigator.share ? '<button class="btn quiet" id="share" type="button">Del</button>' : ''}
+          </div>
+          <p class="hint">Sæt kryds ved det, du har i forvejen, så kommer det ikke med på listen.</p>
           <ul class="ings"></ul>
           <p class="hint" id="scaled" role="status"></p>
         </section>
@@ -171,6 +176,26 @@ function showRecipe(r) {
     count = Math.min(999, Math.max(1, Math.round(count) + d));
     input.value = count;
     update();
+  };
+  const listText = () => {
+    const boxes = [...document.querySelectorAll('.ings input')];
+    const missing = lines.filter((_, i) => !boxes[i].checked);
+    if (!missing.length) toast('Alt er krydset af, så listen er tom.');
+    return missing.length ? shoppingList(r, count, count / base, missing) : '';
+  };
+  $('#copy').onclick = async () => {
+    const text = listText();
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      toast('Listen er kopieret. Åbn Noter, og sæt ind.');
+    } catch { toast('Listen kunne ikke kopieres. Prøv igen.'); }
+  };
+  if (navigator.share) $('#share').onclick = async () => {
+    const text = listText();
+    if (!text) return;
+    try { await navigator.share({ text }); }
+    catch (e) { if (e.name !== 'AbortError') toast('Listen kunne ikke deles. Kopiér den i stedet.'); }
   };
   $('#print').onclick = () => print();
   update();
