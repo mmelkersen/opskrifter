@@ -109,6 +109,28 @@ export function formatNum(n, decimalUnit) {
 /** "Dej:" er en overskrift mellem ingredienserne. */
 export const isHeading = (line) => /:\s*$/.test(line);
 
+/** "Mousse (30 min):" bliver til navn og tid. */
+export function parseHeading(line) {
+  const m = line.replace(/:\s*$/, '').match(/^(.*?)\s*(?:\(([^()]*)\))?$/);
+  return { title: m[1], time: m[2] ?? '' };
+}
+
+/** Deler en liste op i dele efter overskrifterne. Linjer før første overskrift får en del uden navn. */
+export function sections(lines = []) {
+  const out = [];
+  for (const line of lines) {
+    if (isHeading(line)) out.push({ ...parseHeading(line), lines: [] });
+    else {
+      if (!out.length) out.push({ title: '', time: '', lines: [] });
+      out.at(-1).lines.push(line);
+    }
+  }
+  return out;
+}
+
+/** Linjer som "Færdig når ..." og "Tip: ..." er ikke trin, men fremhævede beskeder. */
+export const callout = (line) => (/^færdig,? når\b/i.test(line) ? 'done' : /^tip:/i.test(line) ? 'tip' : '');
+
 /** Deler linjen i mængde og resten, og ganger mængden med faktoren. */
 export function scaleLine(line, factor = 1) {
   const m = line.match(LINE);

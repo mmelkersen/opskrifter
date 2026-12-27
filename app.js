@@ -1,4 +1,4 @@
-import { search, tokenize, hits, scaleLine, shoppingList, isHeading, splitLines, BULLET, NUMBERING, slug } from './lib.js';
+import { norm, sections, callout, search, tokenize, hits, scaleLine, shoppingList, isHeading, splitLines, BULLET, NUMBERING, slug } from './lib.js';
 import * as gh from './github.js';
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -115,17 +115,53 @@ function snippet(line, tokens) {
 
 /* ---------- Opskrift ---------- */
 
-// Numrene starter forfra efter hver overskrift ("Jordbærmousse:").
-function stepsHtml(steps = []) {
-  let n = 0;
-  return steps.map((s) => {
-    if (isHeading(s)) { n = 0; return `<li class="head">${esc(s.replace(/:\s*$/, ''))}</li>`; }
-    return `<li data-n="${++n}"><span>${esc(s)}</span></li>`;
+// Hver del får sine egne ingredienser, trin, der kan krydses af, og numre, der starter forfra.
+function stepsHtml(parts, ingredients) {
+  let step = 0;
+  return parts.map((p, i) => {
+    let n = 0;
+    const need = p.title && ingredients.find((x) => norm(x.title) === norm(p.title));
+    const items = p.lines.map((l) => {
+      const kind = callout(l);
+      if (kind === 'done') return `<li class="note done"><b>Færdig når</b> ${esc(l.replace(/^færdig,? når\s*/i, ''))}</li>`;
+      if (kind) return `<li class="note"><b>Tip</b> ${esc(l.replace(/^tip:\s*/i, ''))}</li>`;
+      return `<li><label><input type="checkbox" data-step="${step++}"><i>${++n}</i><span>${esc(l)}</span></label></li>`;
+    }).join('');
+    return `<section class="part" id="del-${i}">
+      ${p.title ? `<h3 tabindex="-1">${esc(p.title)}</h3>` : ''}${p.time ? `<p class="meta">${esc(p.time)}</p>` : ''}
+      ${need ? `<ul class="need" aria-label="Ingredienser til ${esc(p.title)}">${need.lines.map((l) => `<li data-line="${esc(l)}"></li>`).join('')}</ul>` : ''}
+      <ol class="steps">${items}</ol></section>`;
   }).join('');
+}
+
+function trackSteps(r, parts) {
+  const key = `opskrifter:trin:${r.id}`;
+  const boxes = [...document.querySelectorAll('[data-step]')];
+  let saved = [];
+  try { saved = JSON.parse(sessionStorage.getItem(key)) ?? []; } catch { /* begynd forfra */ }
+  if (saved.length < boxes.length) saved.forEach((i) => { if (boxes[i]) boxes[i].checked = true; });
+  const update = () => parts.forEach((_, i) => {
+    const own = [...document.querySelectorAll(`#del-${i} [data-step]`)];
+    const done = own.filter((b) => b.checked).length;
+    const all = own.length > 0 && done === own.length;
+    const row = $(`[data-part="${i}"]`);
+    if (!row) return;
+    row.classList.toggle('all', all);
+    $('.state', row).textContent = all ? 'Færdig' : done ? `${done} af ${own.length}` : '';
+  });
+  $('#steps').onchange = () => {
+    sessionStorage.setItem(key, JSON.stringify(boxes.flatMap((b, i) => (b.checked ? [i] : []))));
+    update();
+  };
+  document.querySelectorAll('[data-part]').forEach((b) => {
+    b.onclick = () => { const h = $(`#del-${b.dataset.part} h3`); h?.focus({ preventScroll: true }); h?.scrollIntoView({ block: 'start' }); };
+  });
+  update();
 }
 
 function showRecipe(r) {
   document.title = r.titel;
+  const parts = sections(r.fremgangsmaade);
   const base = Number(r.antal) > 0 ? Number(r.antal) : 1;
   const link = /^https?:\/\//i.test(r.kilde) ? `<a href="${esc(r.kilde)}" target="_blank" rel="noopener">${esc(r.kilde.replace(/^https?:\/\/(www\.)?/i, '').split('/')[0])}</a>` : esc(r.kilde);
   app.innerHTML = `
@@ -153,7 +189,8 @@ function showRecipe(r) {
         </section>
         <section>
           <h2>Sådan gør du</h2>
-          <ol class="steps">${stepsHtml(r.fremgangsmaade)}</ol>
+          ${parts.length > 1 ? `<ol class="plan">${parts.map((p, i) => `<li><button type="button" data-part="${i}"><b>${esc(p.title || 'Start')}</b><span class="state"></span><small>${esc(p.time)}</small></button></li>`).join('')}</ol>` : ''}
+          <div id="steps">${stepsHtml(parts, sections(r.ingredienser))}</div>
           ${r.noter ? `<h2>Noter</h2><p class="notes">${esc(r.noter)}</p>` : ''}
           ${r.kilde ? `<p class="meta">Kilde: ${link}</p>` : ''}
           ${r.tags?.length ? `<p class="meta">Tags: ${r.tags.map(esc).join(', ')}</p>` : ''}
@@ -171,6 +208,10 @@ function showRecipe(r) {
   const update = () => {
     document.querySelectorAll('.ings label span').forEach((el, i) => {
       const { amount, rest } = scaleLine(lines[i], count / base);
+      el.innerHTML = `${amount ? `<b>${esc(amount)}</b> ` : ''}${esc(rest)}`;
+    });
+    document.querySelectorAll('.need li').forEach((el) => {
+      const { amount, rest } = scaleLine(el.dataset.line, count / base);
       el.innerHTML = `${amount ? `<b>${esc(amount)}</b> ` : ''}${esc(rest)}`;
     });
     $('#scaled').textContent = count === base ? '' : `Omregnet fra ${base} ${r.enhed}. Mængder og tider i selve teksten er uændrede.`;
@@ -208,6 +249,7 @@ function showRecipe(r) {
   };
   $('#print').onclick = () => print();
   update();
+  trackSteps(r, parts);
   scrollTo(0, 0);
 }
 
@@ -234,7 +276,7 @@ function showForm(r) {
       <label>Kort beskrivelse<input name="beskrivelse" value="${esc(r.beskrivelse)}"></label>
       <label>Ingredienser<span class="hint">Én pr. linje med mængden først. Slut en linje med kolon for at lave en overskrift.</span>
         <textarea name="ingredienser" rows="10" required placeholder="250 g hvedemel&#10;3 æg&#10;Fyld:&#10;2 dl fløde">${esc((r.ingredienser ?? []).join('\n'))}</textarea></label>
-      <label>Fremgangsmåde<span class="hint">Ét trin pr. linje. Numrene kommer af sig selv. Slut en linje med kolon for at lave en overskrift.</span>
+      <label>Fremgangsmåde<span class="hint">Ét trin pr. linje. Numrene kommer af sig selv. Slut en linje med kolon for at lave en overskrift, f.eks. "Mousse (30 min):". Linjer, der starter med "Færdig når" eller "Tip:", bliver fremhævet.</span>
         <textarea name="fremgangsmaade" rows="10">${esc((r.fremgangsmaade ?? []).join('\n'))}</textarea></label>
       <label>Noter<textarea name="noter" rows="3">${esc(r.noter)}</textarea></label>
       <div class="cols">

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { search, scaleLine, parseNum, shoppingList, slug, splitLines, NUMBERING } from '../lib.js';
+import { sections, callout, search, scaleLine, parseNum, shoppingList, slug, splitLines, NUMBERING } from '../lib.js';
 
 const s = (line, f) => { const { amount, rest } = scaleLine(line, f); return `${amount} ${rest}`.trim(); };
 const R = (titel, ingredienser, fremgangsmaade = [], x = {}) => ({ titel, ingredienser, fremgangsmaade, ...x });
@@ -49,4 +49,10 @@ test('slug og linjer', () => {
 });
 test('indkøbsliste', () => {
   assert.equal(shoppingList({ titel: 'Pandekager', enhed: 'personer' }, 6, 1.5, ['250 g mel', '3 æg', 'citron']), 'Pandekager (6 personer)\n375 g mel\n4½ æg\ncitron');
+});
+test('opdeling i dele', () => {
+  assert.deepEqual(sections(['Mousse (30 min):', 'Pisk', 'Saml:']), [{ title: 'Mousse', time: '30 min', lines: ['Pisk'] }, { title: 'Saml', time: '', lines: [] }]);
+  assert.deepEqual(sections(['Pisk']), [{ title: '', time: '', lines: ['Pisk'] }]);
+  assert.deepEqual(sections(), []);
+  assert.deepEqual(['Færdig når den er fast', 'Tip: Brug fryseren', 'Gør det færdigt'].map(callout), ['done', 'tip', '']);
 });
