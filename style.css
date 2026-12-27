@@ -87,9 +87,12 @@ main { padding-bottom: 80px; }
 .ings :checked + span { color: var(--muted); text-decoration: line-through; }
 .ings .head { font: 700 1.1rem var(--display); padding: 18px 0 4px; }
 .hint { color: var(--muted); font-size: .95rem; }
-.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; max-width: 65ch; }
-.steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; padding: 0 0 22px; font-size: 1.125rem; }
-.steps li::before { content: counter(s); font: 700 1.5rem/1.15 var(--display); color: var(--accent); }
+.steps { margin: 0; padding: 0; list-style: none; max-width: 65ch; }
+.steps li { display: grid; grid-template-columns: 40px 1fr; padding: 0 0 22px; font-size: 1.125rem; }
+.steps li::before { content: attr(data-n); font: 700 1.5rem/1.15 var(--display); color: var(--accent); }
+.steps .head { display: block; font: 700 1.25rem var(--display); padding: 10px 0 12px; }
+.steps .head::before { content: none; }
+.steps .head:first-child { padding-top: 0; }
 .notes { white-space: pre-line; max-width: 65ch; margin: 0 0 24px; }
 .actions { margin-top: 28px; }
 @media (min-width: 860px) {

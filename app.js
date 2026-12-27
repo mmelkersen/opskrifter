@@ -115,6 +115,15 @@ function snippet(line, tokens) {
 
 /* ---------- Opskrift ---------- */
 
+// Numrene starter forfra efter hver overskrift ("Jordbærmousse:").
+function stepsHtml(steps = []) {
+  let n = 0;
+  return steps.map((s) => {
+    if (isHeading(s)) { n = 0; return `<li class="head">${esc(s.replace(/:\s*$/, ''))}</li>`; }
+    return `<li data-n="${++n}"><span>${esc(s)}</span></li>`;
+  }).join('');
+}
+
 function showRecipe(r) {
   document.title = r.titel;
   const base = Number(r.antal) > 0 ? Number(r.antal) : 1;
@@ -144,7 +153,7 @@ function showRecipe(r) {
         </section>
         <section>
           <h2>Sådan gør du</h2>
-          <ol class="steps">${(r.fremgangsmaade ?? []).map((s) => `<li><span>${esc(s)}</span></li>`).join('')}</ol>
+          <ol class="steps">${stepsHtml(r.fremgangsmaade)}</ol>
           ${r.noter ? `<h2>Noter</h2><p class="notes">${esc(r.noter)}</p>` : ''}
           ${r.kilde ? `<p class="meta">Kilde: ${link}</p>` : ''}
           ${r.tags?.length ? `<p class="meta">Tags: ${r.tags.map(esc).join(', ')}</p>` : ''}
@@ -225,7 +234,7 @@ function showForm(r) {
       <label>Kort beskrivelse<input name="beskrivelse" value="${esc(r.beskrivelse)}"></label>
       <label>Ingredienser<span class="hint">Én pr. linje med mængden først. Slut en linje med kolon for at lave en overskrift.</span>
         <textarea name="ingredienser" rows="10" required placeholder="250 g hvedemel&#10;3 æg&#10;Fyld:&#10;2 dl fløde">${esc((r.ingredienser ?? []).join('\n'))}</textarea></label>
-      <label>Fremgangsmåde<span class="hint">Ét trin pr. linje. Numrene kommer af sig selv.</span>
+      <label>Fremgangsmåde<span class="hint">Ét trin pr. linje. Numrene kommer af sig selv. Slut en linje med kolon for at lave en overskrift.</span>
         <textarea name="fremgangsmaade" rows="10">${esc((r.fremgangsmaade ?? []).join('\n'))}</textarea></label>
       <label>Noter<textarea name="noter" rows="3">${esc(r.noter)}</textarea></label>
       <div class="cols">
