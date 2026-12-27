@@ -185,5 +185,56 @@
     ],
     "kilde": "https://baregomad.dk/nytaarsdessert/",
     "billede": "billeder/nytaarsdessert.jpg"
+  },
+  {
+    "id": "chokolademousse-appelsin",
+    "titel": "Chokolademousse med appelsin",
+    "kategori": "Dessert",
+    "antal": 6,
+    "enhed": "personer",
+    "tid": "30 min + 2 timer på køl",
+    "beskrivelse": "Luftig mousse på mørk chokolade med smag af friskrevet appelsinskal.",
+    "ingredienser": [
+      "200 g mørk chokolade, cirka 55-60 %",
+      "1 økologisk appelsin, kun den fintrevne skal",
+      "4 æggeblommer",
+      "3 æggehvider",
+      "45 g sukker eller rørsukker",
+      "3 dl piskefløde"
+    ],
+    "fremgangsmaade": [
+      "Gør klar (10 min):",
+      "Tag æggene ud af køleskabet i god tid, så de ikke er helt kolde.",
+      "Vask appelsinen i varmt vand, tør den, og riv skallen fint. Riv kun det orange, for det hvide smager bittert.",
+      "Smelt chokoladen over vandbad eller i mikroovn.",
+      "Rør appelsinskallen i den varme chokolade, og lad den køle lidt af.",
+      "Færdig når chokoladen er lunken, men stadig flydende.",
+      "Tip: Hæld ikke appelsinsaft i chokoladen, for så kan den klumpe.",
+      "Pisk i tre skåle (15 min):",
+      "Pisk æggehviderne stive i en helt ren skål.",
+      "Pisk æggeblommer og sukker lyst og luftigt i en anden skål.",
+      "Pisk fløden til let flødeskum i en tredje skål.",
+      "Færdig når hviderne står i toppe, blommerne er lyse og luftige, og flødeskummet er blødt. Pisk hellere fløden lidt for lidt end for meget.",
+      "Vend moussen sammen (5 min):",
+      "Hæld langsomt chokoladen i æggeblommerne, mens du rører.",
+      "Vend æggehviderne i, og hold på luften så godt du kan.",
+      "Vend til sidst flødeskummet forsigtigt i.",
+      "Smag på moussen. Vil du have mere appelsin, så riv lidt ekstra skal i.",
+      "Færdig når moussen er ensartet brun uden hvide striber.",
+      "Stil på køl (mindst 2 timer):",
+      "Fordel moussen i 6-7 glas.",
+      "Stil dem i køleskabet i mindst 2 timer, gerne længere.",
+      "Færdig når moussen er fast hele vejen igennem.",
+      "Servering (lige før I skal spise):",
+      "Pynt med flødeskum, bær eller lidt revet appelsinskal."
+    ],
+    "noter": "Holder sig 2-3 dage i køleskabet og kan fryses.\n\nÆggene bliver ikke varmet op, så brug gerne pasteuriserede æg.\n\nUdstyr:\nLille gryde\nElpisker\n3 skåle\nRivejern\n6-7 glas",
+    "tags": [
+      "chokolade",
+      "appelsin",
+      "orange"
+    ],
+    "kilde": "Louises Madblog",
+    "billede": ""
   }
 ]
