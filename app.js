@@ -1,6 +1,7 @@
 import { norm, sections, callout, search, tokenize, hits, scaleLine, shoppingList, isHeading, splitLines, BULLET, NUMBERING, slug } from './lib.js';
 import * as gh from './github.js';
 import { setWakeButton } from './wakelock.js';
+import { watchForUpdates } from './update.js';
 
 const $ = (s, root = document) => root.querySelector(s);
 const app = $('#app');
@@ -430,3 +431,5 @@ async function start() {
   }
 }
 start();
+// Kun på oversigten uden søgning, så man ikke mister portioner, krydser eller tekst midt i det hele.
+watchForUpdates(() => /^(#\/?)?$/.test(location.hash) && !query && !dirty && !$('#connect').open);
