@@ -13,6 +13,10 @@ På telefonen kan du vælge *Føj til hjemmeskærm* og bruge siden som en app.
 
 Åbn en opskrift, vælg antal, og sæt kryds ved det, du har i forvejen. Tryk *Kopiér indkøbsliste*, og sæt ind i Noter, eller tryk *Del* og vælg Noter. I Noter kan du markere linjerne og trykke på tjekliste-knappen.
 
+## Hold skærmen tændt
+
+Slå *Hold skærmen tændt* til øverst i en opskrift. Valget huskes på enheden og gælder, så længe en opskrift er åben på skærmen. Det kræver iOS eller iPadOS 16.4, og 18.4 hvis siden er føjet til hjemmeskærmen.
+
 ## Godt at vide
 
 - Et offentligt repository betyder, at alle med linket kan læse opskrifterne. Kun du kan ændre dem.

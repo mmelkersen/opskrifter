@@ -1,5 +1,6 @@
 import { norm, sections, callout, search, tokenize, hits, scaleLine, shoppingList, isHeading, splitLines, BULLET, NUMBERING, slug } from './lib.js';
 import * as gh from './github.js';
+import { setWakeButton } from './wakelock.js';
 
 const $ = (s, root = document) => root.querySelector(s);
 const app = $('#app');
@@ -169,7 +170,8 @@ function showRecipe(r) {
     <article>
       <div class="hero ${r.billede ? 'with-photo' : ''}">
         <div><h1>${esc(r.titel)}</h1><p class="meta">${[r.kategori, r.tid].filter(Boolean).map(esc).join(', ')}</p>
-        ${r.beskrivelse ? `<p>${esc(r.beskrivelse)}</p>` : ''}</div>
+        ${r.beskrivelse ? `<p>${esc(r.beskrivelse)}</p>` : ''}
+        <div class="awake"><button type="button" role="switch" id="awake"><i></i>Hold skærmen tændt</button><span class="hint" role="status"></span></div></div>
         ${r.billede ? photo(r) : ''}
       </div>
       <div class="recipe">
@@ -401,6 +403,7 @@ function render() {
   else if (page === 'ret' && r) showForm(r);
   else if (page) { app.innerHTML = '<div class="empty"><h2>Opskriften findes ikke</h2><a href="#/">Se alle opskrifter</a></div>'; }
   else showList();
+  setWakeButton($('#awake'));
 }
 addEventListener('hashchange', () => {
   if (location.hash === route) return;
