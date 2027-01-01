@@ -162,11 +162,16 @@ dialog li { margin-bottom: 6px; }
 .plans small { grid-column: 2 / -1; font-weight: 400; font-size: .95rem; color: var(--muted); }
 #prices h3 { font-size: 1.25rem; margin: 24px 0 4px; }
 .buy { list-style: none; margin: 0; padding: 0; }
-.buy label { margin: 0; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-weight: 400; cursor: pointer; }
+.buy label { margin: 0; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 12px; padding: 10px 0; font-weight: 400; cursor: pointer; }
+.buy li { border-bottom: 1px solid var(--line); }
 .buy input { margin-top: 3px; }
 .buy small { display: block; font-size: .95rem; color: var(--muted); }
 .buy .price { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .buy .off { color: var(--muted); }
+.eco { padding: 1px 7px; border-radius: 6px; background: var(--ready); color: var(--ink); font-weight: 600; }
+.eco-switch { display: flex; align-items: center; gap: 12px; min-height: 44px; margin: 4px 0 0 !important; cursor: pointer; }
+.eco-switch input { width: 20px; height: 20px; margin: 0; padding: 0; accent-color: var(--accent); }
+.swap { min-height: 44px; margin: -6px 0 2px 32px; padding: 0; border: 0; background: none; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .tag { color: var(--accent); font-weight: 600; }
 #prices .btn.primary { width: 100%; margin: 20px 0 12px; }
 @media (max-width: 600px) { #prices { margin: auto 0 0; border-radius: 22px 22px 0 0; } }

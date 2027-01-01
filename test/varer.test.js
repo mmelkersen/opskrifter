@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { toItems, parseNeed, packs, pick, compare } from '../varer.js';
+import { toItems, parseNeed, packs, pick, isEco, compare } from '../varer.js';
 
 const names = (...l) => toItems(l).map((i) => i.navn);
 const prod = (name, quantity, unit, price, subcategory_slug = null, x = {}) => ({ id: 1, name, quantity, unit, subcategory_slug, chain_price: { price, unit_price: 1, multi_buy: null, ...x } });
@@ -49,4 +49,16 @@ test('sammenligning', () => {
   assert.deepEqual(single.map((p) => [p.chains[0], p.total, p.missing.length]), [['b', 350, 0], ['a', 450, 1]]);
   assert.equal(pair.total, 250);
   assert.equal(unknown.length, 1);
+});
+test('økologisk går forud for prisen', () => {
+  const [milk] = toItems(['1 l mælk']);
+  const list = [prod('Letmælk', 1000, 'ml', 1000, 'maelk'), prod('Letmælk øko', 1000, 'ml', 1400, 'maelk')];
+  assert.equal(pick(milk, list).total, 1000);
+  assert.equal(pick(milk, list, true).total, 1400);
+  assert.equal(pick(milk, list.slice(0, 1), true).eco, false);
+  assert.deepEqual(milk.qEco, ['øko letmælk']);
+  assert.deepEqual(['ØGO Passata', 'Salling ØKO Løg', 'Økologisk løg', 'Letmælk'].map((name) => isEco({ name })), [true, true, true, false]);
+  const rows = [{ offers: { a: { total: 100 }, b: { total: 200, eco: true } } }, { offers: { a: { total: 100, eco: true }, b: { total: 300, eco: true } } }];
+  const r = compare(rows, ['a', 'b'], true);
+  assert.deepEqual([r.single[0].total, r.single[0].eco, r.pair.total, r.pair.eco], [200, 1, 300, 2]);
 });

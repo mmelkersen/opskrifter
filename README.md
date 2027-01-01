@@ -18,6 +18,7 @@ På telefonen kan du vælge *Føj til hjemmeskærm* og bruge siden som en app.
 Tryk på *Find billigste butik* i en opskrift for at sammenligne Netto, Rema 1000 og Føtex. Det kræver en gratis nøgle fra [prej.dk/api](https://prej.dk/api), som indsættes én gang på hver enhed. Læg aldrig nøglen i dette repository.
 
 - Priserne er vejledende og gælder hele pakker. De opdateres én gang i døgnet.
+- Økologisk vælges, når butikken har det. Det kan slås fra med *Gå efter økologisk*.
 - 365discount er kun med, når en vare er billigere i deres tilbudsavis, for normalpriserne findes ikke hos Prej.
 - Varerne genkendes ud fra kataloget i `varer.js`. Rammer en ingrediens forkert, skal den rettes dér.
 

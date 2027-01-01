@@ -6,10 +6,11 @@ import { norm, parseNum, isHeading, LINE } from './lib.js';
    ja:    varens navn skal passe                   nej: og må ikke passe her
    kat:   tilladte varegrupper (ukendt gruppe er ok)
    g:     gram pr. styk   d: gram pr. ml   std: mængde, når opskriften ikke nævner nogen
-   base: har man ofte hjemme   en: én pakke rækker altid */
+   base: har man ofte hjemme   en: én pakke rækker altid
+   øko: søgeord til den økologiske udgave, når det ikke bare er "øko " + q */
 const V = [];
 const add = (navn, find, q, ja, o = {}) => V.push({ navn, find: new RegExp(`(?<![a-zæøå])(?:${find})`), q, ja, d: 1, ...o });
-const GRØNT = /groent|frugt|citrus/, KRYD = /krydderier/, URTER = /krydderurter|groent/, BAG = /mel-sukker|bagning/, KONS = /konserves|mexicansk|dressing|groent/, MEJERI = /floede|maelk|yoghurt|smoer|ost|mejeri/;
+const GRØNT = /groent|^frugt$|citrus/, KRYD = /krydderier/, URTER = /krydderurter|groent/, BAG = /mel-sukker|bagning/, KONS = /konserves|mexicansk|dressing|groent/, MEJERI = /floede|maelk|yoghurt|smoer|ost|mejeri/;
 const KØD = /koed|kylling|fjerkrae|bacon/, TØR = /pasta|ris-og/;
 
 // Kød og fisk
@@ -23,7 +24,7 @@ add('Bacon', 'bacon', 'bacon i skiver', /bacon/, { kat: /bacon|koed/, nej: /kalk
 add('Laks', 'lakse?(filet\\w*)?', 'laksefilet', /laks/, { kat: /fisk/, nej: /røget|gravad|varmrøget|paté|salat/, g: 125 });
 add('Rejer', 'rejer', 'rejer', /rejer/, { kat: /fisk|frost/, nej: /salat|chips|ost/ });
 // Mejeri og æg
-add('Æg', 'æg(?!te)\\w*', 'skrabeæg', /æg/, { kat: /aeg/, nej: /kogte|helæg|hvide|blomme|vagtel|pasteur/, g: 60 });
+add('Æg', 'æg(?!te)\\w*', 'skrabeæg', /æg/, { kat: /aeg/, nej: /kogte|helæg|hvide|blomme|vagtel|pasteur/, g: 60, øko: 'økologiske æg' });
 add('Smør', 'smør(?!bar|repost)\\w*', 'smør', /(^|\s)smør(\s|$)/, { kat: /smoer/, nej: /laktosefri|citron|hvidløg|pisket|plante/ });
 add('Piskefløde', 'piskefløde|fløde(?!ost|skum)\\w*', 'piskefløde', /piskefløde/, { kat: MEJERI, nej: /lactofree|laktosefri/ });
 add('Madlavningsfløde', 'madlavningsfløde|fløde 1\\d ?%', 'madlavningsfløde', /madlavning|madfløde|fløde.*(8|9|15|18) ?%/, { kat: MEJERI, nej: /lactofree|laktosefri|plante|havre|soja|ost/ });
@@ -56,7 +57,7 @@ add('Agurk', 'agurk\\w*', 'agurk', /agurk/, { kat: GRØNT, nej: /sylte|salat|dru
 add('Spidskål', 'spidskål', 'spidskål', /spidskål/, { kat: /groent|salat/, nej: /salat|snittet/, g: 700 });
 add('Rødkål', 'rødkål', 'rødkål', /rødkål/, { kat: GRØNT, nej: /glas|syltet|færdig/, g: 1000 });
 add('Salat', '(hjerte|iceberg|romaine|feld)?salat(?!ost)', 'salat', /salat|romaine|iceberg/, { kat: /salat|groent/, nej: /kartoffel|æg|dressing|ost|agurk|kål/, en: true });
-add('Spinat', 'spinat', 'spinat', /spinat/, { kat: GRØNT });
+add('Spinat', 'spinat', 'spinat', /spinat/, { kat: GRØNT, nej: /fettuccine|pasta|ravioli|feta/ });
 add('Champignon', '(champignon|svampe)\\w*', 'champignon', /champignon/, { kat: GRØNT, nej: /skiver|suppe/, g: 15 });
 add('Broccoli', 'broccoli', 'broccoli', /broccoli/, { kat: GRØNT, nej: /blomkål|gratin|blanding/, g: 400 });
 add('Squash', 'squash|courgette', 'squash', /squash|courgette/, { kat: GRØNT, g: 300 });
@@ -196,7 +197,7 @@ export function toItems(lines, factor = 1) {
     const eggs = Math.max(it.blommer, it.hvider); // blommer og hvider kommer fra de samme æg
     if (eggs) it.needs.push({ n: eggs, unit: 'stk' });
     if (!it.needs.length && it.v?.std) it.needs.push(it.v.std);
-    return { navn: it.navn, q: it.q, v: it.v, needs: it.needs, lines: it.lines, base: !!it.v?.base };
+    return { navn: it.navn, q: it.q, qEco: [it.v?.øko ?? it.q.map((q) => `øko ${q}`)].flat(), v: it.v, needs: it.needs, lines: it.lines, base: !!it.v?.base };
   });
 }
 
@@ -231,8 +232,15 @@ const cost = (n, c) => (c.multi_buy && n >= c.multi_buy.quantity
 // Smagsvarianter og færdigvarer, som aldrig er selve ingrediensen.
 const NEVER = /(^|\s)(m\.|med)\s|smag(\s|$)|pålægssalat|balsam|shampoo|babymad/;
 
-/** Den billigste vare i butikken, der dækker behovet, eller null. */
-export function pick(item, products) {
+/** Økologisk ifølge navnet, eller et mærke, der kun laver økologi. */
+export const isEco = (p) => /(^|[^a-zæøå])(øko|øgo(?![a-zæøå])|änglamark|ænglamark|gram slot|urtekram|naturmælk)/.test(norm(`${p.name} ${p.brand ?? ''}`));
+
+/** Den billigste vare i butikken, der dækker behovet, eller null. Med eco vælges økologisk, hvis butikken har det. */
+export function pick(item, products, eco = false) {
+  return (eco && pick(item, (products ?? []).filter(isEco))) || cheapest(item, products);
+}
+
+function cheapest(item, products) {
   const { v } = item;
   let best = null;
   for (const p of products ?? []) {
@@ -245,7 +253,7 @@ export function pick(item, products) {
     const n = packs(item, p);
     const total = cost(n, c);
     if (!best || total < best.total || (total === best.total && (c.unit_price ?? 1e9) < best.unitPrice)) {
-      best = { id: p.id, name: p.name, size: p.quantity ? `${String(p.quantity).replace('.', ',')} ${p.unit}` : '', n, total, unitPrice: c.unit_price ?? 1e9, offer: !!c.is_offer, sure: !!v };
+      best = { id: p.id, name: p.name, size: p.quantity ? `${String(p.quantity).replace('.', ',')} ${p.unit}` : '', n, total, unitPrice: c.unit_price ?? 1e9, offer: !!c.is_offer, eco: isEco(p), sure: !!v };
     }
     if (!v) break; // ukendt ingrediens: stol på det bedste søgeresultat
   }
@@ -255,8 +263,10 @@ const tokensIn = (a, b) => (norm(a).match(/[a-zæøå]{3,}/g) ?? ['§']).every((
 
 /* ---------- Sammenligning ---------- */
 
-/** rows: [{ item, offers: { kæde: pick } }]. Giver hver butik og det bedste butikspar, billigst først. */
-export function compare(rows, chains) {
+/** rows: [{ item, offers: { kæde: pick } }]. Giver hver butik og det bedste butikspar, billigst først.
+    Med eco går økologisk forud for prisen, når en vare kan købes to steder. */
+export function compare(rows, chains, eco = false) {
+  const better = (a, b) => (eco ? !!b.eco - !!a.eco : 0) || a.total - b.total;
   const live = rows.filter((r) => chains.some((c) => r.offers[c]));
   const avg = (r) => {
     const t = chains.map((c) => r.offers[c]?.total).filter(Boolean);
@@ -264,15 +274,17 @@ export function compare(rows, chains) {
   };
   const plan = (set) => {
     const lines = live.map((r) => {
-      const found = set.filter((c) => r.offers[c]).sort((a, b) => r.offers[a].total - r.offers[b].total);
+      const found = set.filter((c) => r.offers[c]).sort((a, b) => better(r.offers[a], r.offers[b]));
       return found.length ? { row: r, chain: found[0], ...r.offers[found[0]] } : { row: r, chain: null, total: avg(r) };
     });
     const missing = lines.filter((l) => !l.chain);
-    return { chains: set.filter((c) => lines.some((l) => l.chain === c)), lines, missing, total: lines.reduce((s, l) => s + l.total, 0) };
+    return { chains: set.filter((c) => lines.some((l) => l.chain === c)), lines, missing, eco: lines.filter((l) => l.eco).length, total: lines.reduce((s, l) => s + l.total, 0) };
   };
   const by = (a, b) => a.total - b.total || a.missing.length - b.missing.length;
   const single = chains.map((c) => plan([c])).filter((p) => p.chains.length).sort(by);
-  const pairs = chains.flatMap((a, i) => chains.slice(i + 1).map((b) => plan([a, b]))).filter((p) => p.chains.length === 2).sort(by);
-  const pair = pairs[0] && single[0] && pairs[0].total < single[0].total ? pairs[0] : null;
+  const pairs = chains.flatMap((a, i) => chains.slice(i + 1).map((b) => plan([a, b]))).filter((p) => p.chains.length === 2)
+    .sort((a, b) => (eco ? b.eco - a.eco : 0) || by(a, b));
+  const [p, s] = [pairs[0], single[0]];
+  const pair = p && s && ((eco && p.eco > s.eco) || (p.total < s.total && (!eco || p.eco === s.eco))) ? p : null;
   return { single, pair, unknown: rows.filter((r) => !live.includes(r)) };
 }
