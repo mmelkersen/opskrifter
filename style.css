@@ -147,6 +147,29 @@ dialog { width: min(540px, calc(100vw - 32px)); border: 0; border-radius: 22px; 
 dialog::backdrop { background: rgb(10 15 12 / .6); }
 dialog ol { padding-left: 22px; }
 dialog li { margin-bottom: 6px; }
+.btn.wide { width: 100%; border: 2px solid var(--ink); margin-bottom: 12px; }
+.shop + .wide + .hint { margin: 0 0 8px; }
+#prices { width: min(680px, 100vw); max-width: 100vw; max-height: 92dvh; padding: 0; overflow: auto; }
+#prices-body { padding: 0 24px 28px; }
+.sheet-head { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; padding: 16px 12px 10px 24px; background: var(--surface); }
+.plans { border: 0; margin: 16px 0 8px; padding: 0; display: grid; gap: 8px; }
+.plans legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
+.plans label { margin: 0; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 14px 16px; border: 2px solid var(--line); border-radius: 14px; cursor: pointer; }
+.plans label:has(:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.plans input, .buy input { width: 20px; height: 20px; margin: 0; padding: 0; accent-color: var(--accent); }
+.plans b { font: 700 1.2rem var(--display); }
+.plans .price { font-variant-numeric: tabular-nums; }
+.plans small { grid-column: 2 / -1; font-weight: 400; font-size: .95rem; color: var(--muted); }
+#prices h3 { font-size: 1.25rem; margin: 24px 0 4px; }
+.buy { list-style: none; margin: 0; padding: 0; }
+.buy label { margin: 0; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-weight: 400; cursor: pointer; }
+.buy input { margin-top: 3px; }
+.buy small { display: block; font-size: .95rem; color: var(--muted); }
+.buy .price { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.buy .off { color: var(--muted); }
+.tag { color: var(--accent); font-weight: 600; }
+#prices .btn.primary { width: 100%; margin: 20px 0 12px; }
+@media (max-width: 600px) { #prices { margin: auto 0 0; border-radius: 22px 22px 0 0; } }
 #toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); max-width: calc(100vw - 32px); width: max-content; padding: 14px 20px; border-radius: 14px; background: var(--ink); color: var(--bg); opacity: 0; pointer-events: none; transition: .2s; z-index: 5; }
 #toast.on { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { #toast, .awake i, .awake i::before { transition: none; } }

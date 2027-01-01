@@ -13,6 +13,14 @@ På telefonen kan du vælge *Føj til hjemmeskærm* og bruge siden som en app.
 
 Åbn en opskrift, vælg antal, og sæt kryds ved det, du har i forvejen. Tryk *Kopiér indkøbsliste*, og sæt ind i Noter, eller tryk *Del* og vælg Noter. I Noter kan du markere linjerne og trykke på tjekliste-knappen.
 
+## Find billigste butik
+
+Tryk på *Find billigste butik* i en opskrift for at sammenligne Netto, Rema 1000 og Føtex. Det kræver en gratis nøgle fra [prej.dk/api](https://prej.dk/api), som indsættes én gang på hver enhed. Læg aldrig nøglen i dette repository.
+
+- Priserne er vejledende og gælder hele pakker. De opdateres én gang i døgnet.
+- 365discount er kun med, når en vare er billigere i deres tilbudsavis, for normalpriserne findes ikke hos Prej.
+- Varerne genkendes ud fra kataloget i `varer.js`. Rammer en ingrediens forkert, skal den rettes dér.
+
 ## Hold skærmen tændt
 
 Slå *Hold skærmen tændt* til øverst i en opskrift. Valget huskes på enheden og gælder, så længe en opskrift er åben på skærmen. Det kræver iOS eller iPadOS 16.4, og 18.4 hvis siden er føjet til hjemmeskærmen.

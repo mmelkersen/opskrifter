@@ -1,6 +1,7 @@
 import { norm, sections, callout, search, tokenize, hits, scaleLine, shoppingList, isHeading, splitLines, BULLET, NUMBERING, slug } from './lib.js';
 import * as gh from './github.js';
 import { setWakeButton } from './wakelock.js';
+import { openShops } from './butik.js';
 import { watchForUpdates } from './update.js';
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -186,6 +187,7 @@ function showRecipe(r) {
             <button class="btn primary" id="copy" type="button">Kopiér indkøbsliste</button>
             ${navigator.share ? '<button class="btn quiet" id="share" type="button">Del</button>' : ''}
           </div>
+          <button class="btn wide" id="shops" type="button">Find billigste butik</button>
           <p class="hint">Sæt kryds ved det, du har i forvejen, så kommer det ikke med på listen.</p>
           <ul class="ings"></ul>
           <p class="hint" id="scaled" role="status"></p>
@@ -249,6 +251,12 @@ function showRecipe(r) {
     if (!text) return;
     try { await navigator.share({ text }); }
     catch (e) { if (e.name !== 'AbortError') toast('Listen kunne ikke deles. Kopiér den i stedet.'); }
+  };
+  $('#shops').onclick = () => {
+    const boxes = [...document.querySelectorAll('.ings input')];
+    const missing = lines.filter((_, i) => !boxes[i].checked);
+    if (!missing.length) return toast('Alt er krydset af, så listen er tom.');
+    openShops({ title: `${r.titel} (${count.toLocaleString('da-DK')} ${r.enhed})`, lines: missing, factor: count / base, toast });
   };
   $('#print').onclick = () => print();
   update();
@@ -432,4 +440,4 @@ async function start() {
 }
 start();
 // Kun på oversigten uden søgning, så man ikke mister portioner, krydser eller tekst midt i det hele.
-watchForUpdates(() => /^(#\/?)?$/.test(location.hash) && !query && !dirty && !$('#connect').open);
+watchForUpdates(() => /^(#\/?)?$/.test(location.hash) && !query && !dirty && !document.querySelector('dialog[open]'));

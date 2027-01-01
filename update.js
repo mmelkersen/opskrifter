@@ -1,5 +1,5 @@
 // En webapp på hjemmeskærmen genindlæser ikke selv. Her tjekkes for nye udgaver af siden og opskrifterne.
-const FILES = ['index.html', 'style.css', 'app.js', 'lib.js', 'github.js', 'wakelock.js', 'update.js', 'opskrifter.json'];
+const FILES = ['index.html', 'style.css', 'app.js', 'lib.js', 'github.js', 'wakelock.js', 'varer.js', 'butik.js', 'update.js', 'opskrifter.json'];
 const EVERY = 60_000;
 
 const read = async (cache) => (await Promise.all(FILES.map(async (f) => {
